@@ -32,8 +32,6 @@ This is a technical preview. The reference implementation uses the [MIT licence]
 
 If you already have a packaged **nsxyz/explorer** app, open it and continue to [Your first object](#your-first-object).
 
-The repository and downloads are currently private. The clone command requires GitHub access to this repository.
-
 To run from source, install [Git](https://git-scm.com/downloads) and [Node.js 24](https://nodejs.org/en/download) with npm. Open Terminal or PowerShell and run these commands one line at a time. If you already have the source, open its folder in your terminal and start with the third command.
 
 ```sh
