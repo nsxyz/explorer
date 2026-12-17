@@ -1,0 +1,80 @@
+name: Desktop preview
+on:
+  push:
+    tags: ['v*-preview.*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: macOS-arm64, arch: arm64 }
+          - { os: macos-15-intel, target: macOS-x64, arch: x64 }
+          - { os: windows-2022, target: Windows-x64, arch: x64 }
+          - { os: ubuntu-22.04, target: Linux-x64, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node -e "if (process.arch !== '${{ matrix.arch }}') process.exit(1)"
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: npm test && npm run test:chains && npm run test:services
+      - run: npm run package
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a npm run test:package
+      - if: runner.os != 'Linux'
+        run: npm run test:package
+      - name: Archive desktop app
+        shell: bash
+        working-directory: desktop-output
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          case "$RUNNER_OS" in
+            macOS)
+              ditto -c -k --keepParent nsxyz-explorer-darwin-* "nsxyz-explorer-$TARGET.zip" ;;
+            Windows)
+              7z a -tzip "nsxyz-explorer-$TARGET.zip" nsxyz-explorer-win32-x64 ;;
+            Linux)
+              tar -czf "nsxyz-explorer-$TARGET.tar.gz" nsxyz-explorer-linux-x64 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: desktop-output/nsxyz-explorer-${{ matrix.target }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloads
+          merge-multiple: true
+      - name: Publish verified preview archives
+        working-directory: downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum nsxyz-explorer-{macOS-arm64,macOS-x64,Windows-x64}.zip nsxyz-explorer-Linux-x64.tar.gz > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "nsxyz/explorer $GITHUB_REF_NAME" --notes-file ../docs/release-notes.md \
+            nsxyz-explorer-*.zip nsxyz-explorer-*.tar.gz SHA256SUMS.txt

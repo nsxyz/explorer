@@ -1,0 +1,51 @@
+{
+  "name": "nsxyz-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Desktop editor and viewer for declarative 3D scenes in .nsxyz documents",
+  "type": "module",
+  "scripts": {
+    "assets:decoders": "node scripts/copy-decoders.mjs",
+    "test": "vitest run --config vite.desktop.config.ts src",
+    "test:services": "node --test desktop/*.node.cjs",
+    "test:decoders": "node --test scripts/basis-csp.test.mjs",
+    "prebuild": "npm run assets:decoders",
+    "build": "tsc && vite build --config vite.desktop.config.ts && node desktop/build.cjs",
+    "start": "npm run build && electron desktop/main.cjs",
+    "package": "npm run build && node desktop/package.cjs",
+    "build:renderer": "tsc && vite build --config vite.desktop.config.ts",
+    "test:parity": "playwright test parity.spec.ts",
+    "test:package": "node scripts/package-smoke.cjs",
+    "test:chains": "node --test desktop/chains/*.test.cjs desktop/chain-service.test.cjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.0",
+    "js-sha3": "^0.9.3",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "three": "^0.181.2",
+    "three-bvh-csg": "^0.0.17",
+    "three-mesh-bvh": "^0.8.3",
+    "three-stdlib": "^2.36.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@playwright/test": "^1.63.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "24.13.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^44.3.0",
+    "esbuild": "0.28.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.13"
+  },
+  "license": "MIT"
+}

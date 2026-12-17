@@ -1,0 +1,10 @@
+node_modules/
+dist-desktop/
+desktop-output/
+desktop-runtime/
+desktop-stage/
+public/decoders/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store

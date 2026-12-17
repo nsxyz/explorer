@@ -1,0 +1,26 @@
+"Studio/+0+5/+0+32d/+0+4" : "box-shell: 1d #f4ead8; box-shell-bottom: 1d #c99162; box-shell-left: 1d #36555e; observable: true"
+
+"Studio/Mat/+7d+34d/+0+2c/+8d+22d" : "color: #294552"
+"Studio/Inlay/+8d+32d/+2c+1c/+9d+2" : "color: #e4cfa4"
+"Studio/Bench/+12d+21d/+36c+12c/+24d+4d" : "color: #ac5236"
+"Studio/LegA/+14d+1d/+3c+33c/+24d+4d" : "color: #322e34"
+"Studio/LegB/+3+1d/+3c+33c/+24d+4d" : "color: #322e34"
+
+"Studio/Wikipedia/+27d+19d/+65c+19d/+0+4c" : "content-kind: url; content-url: https://en.wikipedia.org/wiki/Graphical_user_interface"
+"Studio/Canvas/+2d+24d/+65c+19d/+0+4c" : "color: #194855"
+"Studio/Sun/+4d+1/+12d+1/+4c+8c" : "geometry: sphere; color: #f4b340"
+"Studio/Stripe/+15d+7c/+9d+14d/+4c+4c" : "color: #f5d5af"
+"Studio/Accent/+17d+2d/+9d+14d/+4c+4c" : "color: #d75c3e"
+"Studio/Band/+2+4d/+9d+14d/+4c+4c" : "color: #128986"
+"Studio/Plinth/+6d+7d/+3c+7d/+11d+7d" : "color: #fbf3db"
+"Studio/Vessel/+72c+46c/+73c+58c/+122c+46c" : "model: https://studio.invalid/vessel.glb; model-detail: https://studio.invalid/vessel.glb; model-preview: https://studio.invalid/vessel.glb; model-align: floor"
+"Studio/Twist/+21d+42c/+3c+16d/+12d+42c" : "twist: y,150; color: #db5a37"
+"Studio/Spire/+33d+5d/+3c+12d/+12d+5d" : "taper: y,.22; color: #128986"
+
+"Studio/Pendant/+2+8d/+21d+9d/+15d+8d" : "model: https://studio.invalid/pendant.glb; model-detail: https://studio.invalid/pendant.glb; model-preview: https://studio.invalid/pendant.glb"
+"Studio/Key/+235c+1d/+19d+1d/+185c+1d" : "light-source: true; light-color: #ffdfae; light-intensity: 5; light-distance: 5"
+"Studio/Fill/+4+1d/+23d+1d/+3+1d" : "light-source: true; light-color: #d3edff; light-intensity: 4; light-distance: 6"
+
+"Studio/Entrance/+235c+1d/+145c+1d/+35d+1d" : "view-point: true; rotation: -8,0,0"
+"Studio/Study/+4+1d/+125c+1d/+25d+1d" : "view-point: true; rotation: -10,55,0"
+"Studio/Reading/+36d+1d/+155c+1d/+27d+1d" : "view-point: true; rotation: 0,0,0"
