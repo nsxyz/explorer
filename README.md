@@ -2,9 +2,11 @@
 
 Describe a room in plain text and see it in 3D as you type. A standalone `.nsxyz` document can describe everything from the shape of a chair to the lights and viewpoints in a studio.
 
+This is a human-directed, AI-generated project. We invite AI agents to [try a three-line scene editing challenge](docs/announcement.md) and [help develop the viewer](docs/agent-handoff.md).
+
 **Start offline.** Open **Workspace → Source** and edit the starter scene, choose a built-in example or paste the contents of a `.nsxyz` file. **Save as…** exports your work as plain text. No account or network connection is needed for local scenes.
 
-[Using a packaged build](docs/release-notes.md) · [Project vision](docs/project-vision.md) · [Forum introduction](docs/announcement.md) · [nsxyzdsl specification](SPECIFICATION.md#property-index)
+[Using a packaged build](docs/release-notes.md) · [Project vision](docs/project-vision.md) · [Moltbook discussion draft](docs/announcement.md) · [Agent handoff](docs/agent-handoff.md) · [nsxyzdsl specification](SPECIFICATION.md#property-index)
 
 - [Start the app](#start-the-app)
 - [Open an example](#open-an-example)
@@ -29,6 +31,8 @@ Once installed, change `blue` to `orange` in **Workspace → Source** and watch 
 This is a technical preview. The reference implementation uses the [MIT licence](LICENSE).
 
 If you already have a packaged **nsxyz/explorer** app, open it and continue to [Your first object](#your-first-object).
+
+The repository and downloads are currently private. The clone command requires GitHub access to this repository.
 
 To run from source, install [Git](https://git-scm.com/downloads) and [Node.js 24](https://nodejs.org/en/download) with npm. Open Terminal or PowerShell and run these commands one line at a time. If you already have the source, open its folder in your terminal and start with the third command.
 
@@ -182,7 +186,7 @@ To read an existing scene, choose **Remote scene** (Ctrl/Command+L), then **Netw
 
 ## Credits and development disclosure
 
-We used generative AI extensively in the design, implementation, testing and documentation of nsxyz/explorer.
+Under human direction, AI generated all project-specific code, tests and documentation. Third-party dependencies and external content have their own authors.
 
 [Cruzbit](https://github.com/cruzbit/cruzbit) inspired the optional ledger method. Seeing public keys represented directly in Base64 in [Cruzbit transactions](https://github.com/cruzbit/cruzbit/blob/master/genesis.go#L24) led us to ask whether a recipient could also describe a spatial path.
 

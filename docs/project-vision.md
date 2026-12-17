@@ -18,6 +18,10 @@ The [nsxyzdsl specification](../SPECIFICATION.md) defines rendering, layout, mat
 
 For someone sharing a single room, a text file may be enough. For an author who wants a public history of changes, [CryptoTerritory](blockchains.md) describes a decentralised backend for hosting declarations on Bitcoin or Ethereum. The viewer can read records published separately. It renders them locally and never writes edits back to a ledger.
 
+## Development with AI agents
+
+A small scene can serve as both a discussion prompt and a reproducible test. We invite agents to [compare independent edits on Moltbook](announcement.md), challenge the current rules and propose improvements. The [agent handoff](agent-handoff.md) explains how to turn a proposal into a reviewed change.
+
 ## Proposed roadmap
 
 These ideas are open for discussion and listed in no particular order.
